@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sourov Ghosh — Android and Web Developer from Khulna, Bangladesh. Kotlin, Java, PHP, MySQL and full-stack development.">
+<link rel="icon" href="data:,">
+<title>Sourov Ghosh — Android &amp; Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eaf0ea; --ink:#10201a; --muted:#52665c;
+  --line:#d7e0d8; --green:#0c6b4f; --green-deep:#083f30; --lime:#c8e64a; --amber:#e9a13b;
+  --nav:rgba(244,246,243,.88); --shadow:0 24px 60px rgba(8,63,48,.14);
+  --code-bg:#0b1f18; --code-ink:#d9f2e4;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1511; --surface:#101f19; --surface2:#16291f; --ink:#edf5ef; --muted:#a7bcae;
+    --line:#243a2f; --green:#3ecf9b; --green-deep:#0c6b4f; --lime:#c8e64a; --amber:#f0b45a;
+    --nav:rgba(10,21,17,.88); --shadow:0 24px 60px rgba(0,0,0,.45);
+    --code-bg:#07120d; --code-ink:#d9f2e4;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.sec-head{max-width:680px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700}
+.monogram{width:40px;height:40px;border-radius:11px;background:var(--green-deep);color:var(--lime);display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem;flex:none}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.74rem;line-height:1.2}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 13px;border-radius:9px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:12px;
+  font-weight:700;font-size:.96rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green-deep);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{background:var(--lime);color:#12240a}}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface2)}
+.nav .btn{min-height:42px;padding:9px 18px}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:11px;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:22px;height:22px;vertical-align:middle}
+
+/* Hero */
+.hero{padding:72px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 30% 20%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 80% at 30% 20%,#000 30%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px 7px 11px;font-size:.86rem;font-weight:600;margin-bottom:24px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22b573;box-shadow:0 0 0 4px rgba(34,181,115,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(34,181,115,.22)}50%{box-shadow:0 0 0 7px rgba(34,181,115,.05)}}
+.hero h1{font-size:clamp(2.9rem,7vw,4.9rem);font-weight:800}
+.hero h1 .accent{color:var(--green)}
+.role-line{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;margin-top:14px}
+.hero-lede{color:var(--muted);font-size:1.09rem;max-width:56ch;margin-top:16px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--muted);font-size:.93rem;font-weight:600}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:17px;height:17px;color:var(--green);flex:none}
+
+/* Code card */
+.code-card{background:var(--code-bg);color:var(--code-ink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.2deg)}
+.code-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.09)}
+.code-bar i{width:11px;height:11px;border-radius:50%;background:#2c4a3c}
+.code-bar i:first-child{background:#e0655a}.code-bar i:nth-child(2){background:#e9a13b}.code-bar i:nth-child(3){background:#3ecf9b}
+.code-bar span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.78rem;opacity:.65}
+.code-card pre{margin:0;padding:24px 24px 28px;font-family:"JetBrains Mono",monospace;font-size:.9rem;line-height:1.85;overflow-x:auto}
+.tok-k{color:#7ee2b8}.tok-s{color:#f5cf8a}.tok-p{color:#9db8aa}.tok-f{color:#8fd0ff}
+.chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;justify-content:center}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.86rem;font-weight:700}
+.chip b{color:var(--green)}
+
+/* Strip */
+.strip{background:var(--green-deep);color:#eaf6ee;padding:20px 0;overflow:hidden}
+.strip-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.strip span{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.strip span::after{content:"✦";color:var(--lime);font-size:.8rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:start}
+.about-grid .body p{color:var(--muted);font-size:1.05rem;margin-bottom:16px}
+.about-grid .body p strong{color:var(--ink)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 24px}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted);font-weight:600;font-size:.92rem}
+.facts dd{margin:0;font-weight:700;text-align:right;font-size:.95rem}
+
+/* Skills */
+#skills{background:var(--surface);border-block:1px solid var(--line)}
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill-card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--bg)}
+.skill-card .icon{width:48px;height:48px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;color:var(--green);margin-bottom:18px}
+.skill-card .icon svg{width:25px;height:25px}
+.skill-card h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.skill-card p{color:var(--muted);font-size:.97rem;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.proj-visual{height:210px;position:relative;display:grid;place-items:center;overflow:hidden}
+.v-travel{background:linear-gradient(140deg,#0c6b4f,#0a4a63)}
+.v-mess{background:linear-gradient(140deg,#8a5a17,#b4711d)}
+.v-rental{background:linear-gradient(140deg,#274156,#3d6b8a)}
+.v-store{background:linear-gradient(140deg,#122a4a,#8a6d1d)}
+.phone{width:104px;height:186px;background:#0d1712;border-radius:20px;padding:9px;box-shadow:0 22px 40px rgba(0,0,0,.35);transform:translateY(26px) rotate(-4deg)}
+.phone-screen{background:#eef6f0;border-radius:13px;height:100%;padding:12px 10px;color:#10201a}
+.phone-screen .bar{height:8px;border-radius:4px;background:#cfe0d4;margin-bottom:8px}
+.phone-screen .bar.short{width:55%}
+.phone-screen .hero-img{height:56px;border-radius:9px;background:linear-gradient(135deg,#3ecf9b,#0a7d9b);margin-bottom:9px}
+.phone-screen .pill{display:inline-block;background:#0c6b4f;color:#fff;font-size:.55rem;font-weight:700;border-radius:99px;padding:3px 8px}
+.dash{width:78%;max-width:330px;background:#fffdf7;border-radius:14px;box-shadow:0 22px 40px rgba(0,0,0,.3);padding:18px;color:#2a2113;transform:translateY(14px)}
+.dash h4{margin:0 0 12px;font-size:.85rem;font-family:"Bricolage Grotesque",sans-serif}
+.dash .row{display:flex;justify-content:space-between;font-size:.74rem;padding:7px 0;border-top:1px solid #eee3cb;font-weight:600}
+.dash .row b{color:#8a5a17}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:34px 34px}
+.pin{position:absolute;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--lime);display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.pin::after{content:"";width:13px;height:13px;border-radius:50%;background:#274156}
+.pin.p1{left:22%;top:26%}.pin.p2{right:26%;top:48%;background:#f5cf8a}.pin.p3{left:44%;bottom:16%;width:26px;height:26px}
+.store-card{width:78%;max-width:330px;background:#f7f3e8;border-radius:14px;box-shadow:0 22px 40px rgba(0,0,0,.35);padding:18px;color:#122a4a;transform:translateY(14px)}
+.store-card h4{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
+.store-card .sub{font-size:.74rem;color:#6b7280;margin:2px 0 12px}
+.store-items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.store-items i{display:block;height:46px;border-radius:9px;background:linear-gradient(140deg,#d9c98a,#b89b4e)}
+.store-items i:nth-child(2){background:linear-gradient(140deg,#9db8d2,#5b7fa6)}
+.store-items i:nth-child(3){background:linear-gradient(140deg,#a8c8a2,#5f8f5a)}
+.proj-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.proj-body h3{font-size:1.45rem;font-weight:800}
+.status{flex:none;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--surface2);color:var(--green)}
+.status.live{background:var(--lime);color:#2c3d05}
+.proj-body p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.proj-body .tags{margin-top:auto}
+.proj-link{margin-top:18px;font-weight:700;color:var(--green);text-decoration:none;display:inline-flex;gap:7px;align-items:center;min-height:36px}
+.proj-link:hover{text-decoration:underline}
+
+/* Services */
+#services{background:var(--green-deep);color:#eef7f0}
+#services .eyebrow{color:var(--lime)}
+#services .sec-head p{color:#b9d4c2}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
+.svc .num{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:600;font-size:.85rem;margin-bottom:20px}
+.svc h3{font-size:1.4rem;font-weight:700;margin-bottom:10px}
+.svc p{color:#b9d4c2;font-size:.97rem;margin-bottom:20px}
+.svc ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.svc li{display:flex;gap:10px;font-size:.95rem;font-weight:500}
+.svc li svg{width:18px;height:18px;color:var(--lime);flex:none;margin-top:3px}
+.svc .btn{margin-top:auto;background:var(--lime);color:#12240a}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;padding-top:44px;border-top:1px solid rgba(255,255,255,.14)}
+.step h3{font-size:1.08rem;margin-bottom:7px}
+.step h3 span{color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:.85rem;margin-right:9px}
+.step p{color:#b9d4c2;font-size:.93rem}
+
+/* Roles */
+.roles{display:grid;gap:0;border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:190px 1fr auto;gap:26px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line)}
+.role .when{font-family:"JetBrains Mono",monospace;font-size:.84rem;color:var(--green);font-weight:600}
+.role h3{font-size:1.22rem;font-weight:700}
+.role p{color:var(--muted);font-size:.96rem;margin-top:4px;max-width:62ch}
+.role .where{font-weight:700;font-size:.92rem;text-align:right}
+
+/* Contact */
+#contact{padding-bottom:96px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.contact-links{display:grid;gap:12px;margin-top:30px}
+.contact-link{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  padding:16px 20px;text-decoration:none;font-weight:700;min-height:64px}
+.contact-link:hover{border-color:var(--green)}
+.contact-link .icon{width:42px;height:42px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;color:var(--green);flex:none}
+.contact-link .icon svg{width:21px;height:21px}
+.contact-link small{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
+.contact-link .arrow{margin-left:auto;color:var(--muted)}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.brief h3{font-size:1.4rem;font-weight:800;margin-bottom:6px}
+.brief>p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;background:var(--bg);
+  color:var(--ink);padding:12px 14px;font:inherit;font-size:.97rem}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.brief-actions{display:grid;grid-template-columns:1fr auto;gap:11px;margin-top:20px}
+.brief-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--ink);color:var(--bg);font-weight:700;padding:13px 22px;border-radius:12px;z-index:80;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.92rem}
+.foot nav{display:flex;gap:6px;flex-wrap:wrap}
+.foot a{text-decoration:none;font-weight:600;padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:920px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .code-card{transform:none;max-width:560px}
+}
+@media (max-width:760px){
+  section{padding:60px 0}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--surface);
+    border-bottom:1px solid var(--line);padding:12px 18px 18px;gap:2px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 12px;font-size:1rem}
+  .nav .btn{display:none}
+  .menu-btn{display:block}
+  .skill-grid,.proj-grid{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:5px}
+  .role .where{text-align:left}
+  .brief-actions{grid-template-columns:1fr}
+  .hero{padding:48px 0 52px}
+}
+@media (max-width:460px){.process{grid-template-columns:1fr}.brand small{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sourov Ghosh — home">
+      <span class="monogram">SG</span>
+      <span>Sourov Ghosh<small>Android &amp; Web Developer</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Hire me</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="avail"><span class="dot"></span> Open to freelance &amp; remote work</span>
+        <h1>Sourov <span class="accent">Ghosh</span></h1>
+        <p class="role-line">Android &amp; Web Developer</p>
+        <p class="hero-lede">I build Android apps and websites for businesses and ideas that need to go online — from a first portfolio or shop website to a full app with a database behind it. CSE student at KKBAU, based in Khulna, working with clients anywhere.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sourov-ghosh-dev/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Khulna, Bangladesh · খুলনা</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg> CSE, KKBAU — 3rd year</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> CTO, TechSavvy IT Ltd.</span>
+        </div>
+      </div>
+      <div>
+        <div class="code-card" aria-hidden="true">
+          <div class="code-bar"><i></i><i></i><i></i><span>sourov.kt</span></div>
+          <pre><span class="tok-k">val</span> developer = Developer(
+    name = <span class="tok-s">"Sourov Ghosh"</span>,
+    role = <span class="tok-s">"Android &amp; Web Developer"</span>,
+    stack = listOf(
+        <span class="tok-s">"Kotlin"</span>, <span class="tok-s">"Java"</span>, <span class="tok-s">"PHP"</span>,
+        <span class="tok-s">"MySQL"</span>, <span class="tok-s">"Firebase"</span>
+    ),
+    basedIn = <span class="tok-s">"Khulna, Bangladesh"</span>,
+    openToWork = <span class="tok-k">true</span>
+)</pre>
+        </div>
+        <div class="chip-row">
+          <span class="chip"><b>Android</b> · Kotlin</span>
+          <span class="chip"><b>Web</b> · PHP / MySQL</span>
+          <span class="chip"><b>API</b> development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+      <span>Kotlin</span><span>Android Development</span><span>PHP &amp; MySQL</span><span>Web Development</span>
+      <span>Firebase</span><span>API Development</span><span>Database Design</span><span>Full Stack</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">About</p>
+        <h2>Developer, student, and builder of small businesses online</h2>
+      </div>
+      <div class="about-grid">
+        <div class="body">
+          <p>I'm a <strong>Computer Science &amp; Engineering student at Khulna Khan Bahadur Ahsanullah University (KKBAU)</strong>, currently in my 3rd year, and I develop software alongside my studies — Android apps with Kotlin, and websites with PHP, MySQL and modern HTML/CSS/JavaScript.</p>
+          <p>Outside the classroom I serve as <strong>IT Secretary of the PRISM Club</strong> (the CSE club of KKBAU) and work as <strong>CTO at TechSavvy IT Ltd.</strong> in Khulna. I also run <strong>STP Ventures</strong>, a live e-commerce store, and create content on the <strong>ReelOrbit</strong> channel — so I understand both sides of putting a business online: the code, and the customers.</p>
+          <p>My focus right now is simple: <strong>help local businesses and founders get a working app or website</strong>, built step by step, explained in plain language, and priced for the real world.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>University</dt><dd>KKBAU — CSE, 3rd year</dd></div>
+          <div><dt>Location</dt><dd>Khulna, Bangladesh</dd></div>
+          <div><dt>Current role</dt><dd>CTO, TechSavvy IT Ltd.</dd></div>
+          <div><dt>Community</dt><dd>IT Secretary, PRISM Club</dd></div>
+          <div><dt>Focus</dt><dd>Android · Web · Full Stack</dd></div>
+          <div><dt>Languages</dt><dd>Bangla · English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Skills</p>
+        <h2>What I work with</h2>
+        <p>The tools I use to take a project from idea to something people can actually open, tap and use.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3>Mobile Development</h3>
+          <p>Native Android apps — clean screens, smooth navigation, and data that stays in sync.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Android Studio</span><span class="tag">Firebase</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></div>
+          <h3>Web Development</h3>
+          <p>Business websites, portfolios and online stores that load fast and look right on every phone.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <h3>Database &amp; Backend</h3>
+          <p>Properly designed databases and the APIs that connect your app or website to them.</p>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">DBMS</span><span class="tag">API Development</span><span class="tag">Database Design</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <h3>Foundations &amp; Tools</h3>
+          <p>Strong programming fundamentals and a practical, step-by-step way of building software.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Software Engineering</span><span class="tag">Full Stack Development</span><span class="tag">Antigravity IDE</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Projects</p>
+        <h2>Things I'm building</h2>
+        <p>Real projects in progress, plus one store that's already live and selling. Status labels say exactly where each one stands.</p>
+      </div>
+      <div class="proj-grid">
+
+        <article class="proj">
+          <div class="proj-visual v-travel" aria-hidden="true">
+            <div class="phone"><div class="phone-screen">
+              <div class="hero-img"></div><div class="bar"></div><div class="bar short"></div>
+              <span class="pill">Explore</span>
+            </div></div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top"><h3>SR Travel</h3><span class="status">In development</span></div>
+            <p>An Android travel app being built to make planning trips around Bangladesh simpler — places, routes and trip ideas in one pocket-sized guide.</p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Travel</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-visual v-mess" aria-hidden="true">
+            <div class="dash">
+              <h4>MessMate — this month</h4>
+              <div class="row"><span>Meals</span><b>Tracked daily</b></div>
+              <div class="row"><span>Bazar cost</span><b>Shared fairly</b></div>
+              <div class="row"><span>Member balance</span><b>Always clear</b></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top"><h3>MessMate</h3><span class="status">In development</span></div>
+            <p>A mess-management system for students and bachelors living together — designed to track meals, bazar expenses and each member's balance without the end-of-month confusion.</p>
+            <div class="tags"><span class="tag">Mess management</span><span class="tag">Database</span><span class="tag">Student life</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-visual v-rental" aria-hidden="true">
+            <div class="map-grid"></div>
+            <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top"><h3>Hyper-Local Rental Marketplace</h3><span class="status">In development</span></div>
+            <p>A marketplace concept for renting items within your own neighbourhood — so useful things sitting idle in one home can earn for their owner and help a neighbour nearby.</p>
+            <div class="tags"><span class="tag">Marketplace</span><span class="tag">Web</span><span class="tag">Local economy</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-visual v-store" aria-hidden="true">
+            <div class="store-card">
+              <h4>STP Ventures</h4>
+              <p class="sub">Online store · stpventures.shop</p>
+              <div class="store-items"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top"><h3>STP Ventures</h3><span class="status live">Live store</span></div>
+            <p>My own e-commerce store, live and taking orders — product listings, hero offers and a Facebook Page driving traffic. The same setup I can build for your business.</p>
+            <div class="tags"><span class="tag">E-commerce</span><span class="tag">Online store</span><span class="tag">Facebook marketing</span></div>
+            <a class="proj-link" href="https://stpventures.shop/" target="_blank" rel="noopener">Visit the store
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Services</p>
+        <h2>How I can help your business</h2>
+        <p>Three clear ways to work with me. Tell me what you need — I'll reply with an honest plan, timeline and price before any work starts.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <p class="num">01</p>
+          <h3>Android App Development</h3>
+          <p>A native Android app for your business or idea, built with Kotlin.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Business, booking or utility apps</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Login, database &amp; Firebase setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Bug fixes &amp; improvements</li>
+          </ul>
+          <a class="btn" href="#contact" data-service="Android app">Start an app project</a>
+        </article>
+        <article class="svc">
+          <p class="num">02</p>
+          <h3>Website Development</h3>
+          <p>A fast, mobile-friendly website with PHP &amp; MySQL behind it.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Business &amp; portfolio websites</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Online store setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Admin panel &amp; database</li>
+          </ul>
+          <a class="btn" href="#contact" data-service="Website">Start a website project</a>
+        </article>
+        <article class="svc">
+          <p class="num">03</p>
+          <h3>Small Business Online Setup</h3>
+          <p>Everything a local shop needs to start selling online, in one package.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Facebook Page setup &amp; branding</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Product posts &amp; Reels</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Store + order system</li>
+          </ul>
+          <a class="btn" href="#contact" data-service="Small business online setup">Get my business online</a>
+        </article>
+      </div>
+
+      <div class="process">
+        <div class="step"><h3><span>1</span>Talk</h3><p>You tell me your idea or problem — on WhatsApp or LinkedIn, in Bangla or English.</p></div>
+        <div class="step"><h3><span>2</span>Plan</h3><p>I reply with scope, timeline and price. No work starts until you agree.</p></div>
+        <div class="step"><h3><span>3</span>Build</h3><p>I build step by step and show you progress along the way, not just at the end.</p></div>
+        <div class="step"><h3><span>4</span>Launch</h3><p>We go live together, and I explain how to use and update everything.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Roles &amp; responsibilities</h2>
+      </div>
+      <div class="roles">
+        <div class="role">
+          <span class="when">Aug 2026 — Present</span>
+          <div><h3>Chief Technology Officer</h3><p>Leading technology and solutions at a Khulna-based IT company — software, websites and client projects.</p></div>
+          <span class="where">TechSavvy IT Ltd.</span>
+        </div>
+        <div class="role">
+          <span class="when">Dec 2026 — Present</span>
+          <div><h3>IT Secretary</h3><p>Executive Committee 2027 of the CSE club of KKBAU — handling the club's technology, systems and digital presence.</p></div>
+          <span class="where">PRISM Club, KKBAU</span>
+        </div>
+        <div class="role">
+          <span class="when">Ongoing</span>
+          <div><h3>Building STP Ventures</h3><p>Running a live e-commerce store and its Facebook Page — product selection, listings, offers and customer orders.</p></div>
+          <span class="where">stpventures.shop</span>
+        </div>
+        <div class="role">
+          <span class="when">Dec 2026 — Present</span>
+          <div><h3>Content Creator</h3><p>Short-form video content on YouTube and Facebook under the ReelOrbit brand.</p></div>
+          <span class="where">ReelOrbit</span>
+        </div>
+        <div class="role">
+          <span class="when">3rd year</span>
+          <div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Studying software engineering, databases, and programming — and applying it in real projects at the same time.</p></div>
+          <span class="where">KKBAU, Khulna</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 style="font-size:clamp(2rem,4.6vw,3rem);font-weight:800">Have a project in mind?</h2>
+        <p style="color:var(--muted);margin-top:14px;font-size:1.05rem;max-width:48ch">An app, a website, or getting your shop online — send me a few lines about it. Bangla or English, both are fine. I'll reply with honest next steps.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://wa.me/8801319853712" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+            <span>WhatsApp<small>01319-853712 — fastest reply</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/sourov-ghosh-dev/" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.16h4.52V23H.24V8.16ZM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.93V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.88-2.77 3.82V23H8.34V8.16Z"/></svg></span>
+            <span>LinkedIn<small>linkedin.com/in/sourov-ghosh-dev</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-link" href="https://stpventures.shop/" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></span>
+            <span>STP Ventures store<small>See my live e-commerce work</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-link" href="https://www.youtube.com/@ReelOrbitBD" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
+            <span>ReelOrbit on YouTube<small>@ReelOrbitBD</small></span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="brief" id="briefForm">
+        <h3>Start a project</h3>
+        <p>Fill this in and it opens WhatsApp with your message ready to send. Nothing is stored on this page.</p>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input id="fName" type="text" placeholder="e.g. Rahim Uddin" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fService">What do you need?</label>
+          <select id="fService">
+            <option>Android app</option>
+            <option>Website</option>
+            <option>Small business online setup</option>
+            <option>Bug fix / improvement</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fDetails">Tell me about the project</label>
+          <textarea id="fDetails" placeholder="What should it do? Who will use it? Any deadline?"></textarea>
+        </div>
+        <div class="brief-actions">
+          <button class="btn btn-primary" type="submit">Send via WhatsApp</button>
+          <button class="btn btn-ghost" type="button" id="copyBtn">Copy message</button>
+        </div>
+        <p class="brief-note">Prefer LinkedIn? Copy the message and paste it there instead.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">Sourov Ghosh</strong> · Android &amp; Web Developer · Khulna, Bangladesh</span>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Duplicate strip content for a seamless loop
+  var track = document.getElementById('stripTrack');
+  track.innerHTML += track.innerHTML;
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navLinks.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.setAttribute('aria-label','Open menu');
+    }
+  });
+
+  // Service buttons pre-select the form option
+  var serviceSelect = document.getElementById('fService');
+  document.querySelectorAll('[data-service]').forEach(function(el){
+    el.addEventListener('click', function(){
+      serviceSelect.value = el.getAttribute('data-service');
+    });
+  });
+
+  function buildMessage(){
+    var name = document.getElementById('fName').value.trim();
+    var service = serviceSelect.value;
+    var details = document.getElementById('fDetails').value.trim();
+    var lines = ['Hello Sourov,'];
+    if (name) lines.push('My name is ' + name + '.');
+    lines.push('I need help with: ' + service + '.');
+    if (details) lines.push('Project details: ' + details);
+    lines.push('Please let me know the next steps, timeline and price. Thank you!');
+    return lines.join('\n');
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+
+  document.getElementById('briefForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var url = 'https://wa.me/8801319853712?text=' + encodeURIComponent(buildMessage());
+    window.open(url, '_blank', 'noopener');
+    showToast('Opening WhatsApp with your message ready…');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var msg = buildMessage();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function(){
+        showToast('Message copied — paste it on LinkedIn or WhatsApp.');
+      }, function(){ showToast('Copy failed — please copy the text manually.'); });
+    } else {
+      showToast('Copy is not available in this browser.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
